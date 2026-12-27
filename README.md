@@ -18,7 +18,7 @@
 
 </div>
 
-> **About This Repository:** Native KiCad project files, schematics, and fabrication files are stored in the private NURC organization repository for competition compliance. This public showcase documents the hardware architecture, circuit design, and PCB layouts I co-designed as Mechatronics Section Leader and CompAuton Co-Lead. Full design walkthroughs are available upon request.
+> **About This Repository:** Native KiCad project files, schematics, and fabrication files are stored in the private NURC organization repository for competition compliance. This public showcase documents the hardware architecture, circuit design, and PCB layouts I co-designed as the Mechatronics Section Leader. Full design walkthroughs are available upon request.
 
 ---
 
