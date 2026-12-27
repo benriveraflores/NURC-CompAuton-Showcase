@@ -1,13 +1,13 @@
 <div align="center">
 
-# NURC CompAuton — AVC Mechatronics Hardware Showcase
+<img src="https://sites.google.com/u/0/sitesv-images-rt/APXyLQcNKNNIHoir1WDlT9agDiaGjfk-W09BUMDB-qluZGpGMQnJuhDEkueboIM9YxBZQD3tOHjbE2mXj6N4znqEsQWpyVjSIopETsDj2cX4L5YVOhGy_3guhodg63VW9R5VAruaO4_1UItJ_el53Mh4d9I1jrV5v2TysMMZoasE8hCKqi4AApiH6ErZWRtWEyE=w16383" alt="NURC Logo" width="140" />
 
-<p>
-  <img alt="EDA: KiCad 10" src="https://img.shields.io/badge/EDA-KiCad%2010-blue" />
-  <img alt="Controller: RP2040 Pico" src="https://img.shields.io/badge/Controller-RP2040%20Pico-c51a4a" />
-  <img alt="Power: 12V LFP" src="https://img.shields.io/badge/Power-12V%20LFP-yellow" />
-  <img alt="Status: Rev A Pre-Fab" src="https://img.shields.io/badge/Status-Rev%20A%20Pre--Fab-informational" />
-</p>
+# NURC CompAuton - AVC Mechatronics Showcase
+
+[![EDA](https://img.shields.io/badge/EDA-KiCad_10-blue)](https://www.kicad.org/)
+[![Controller](https://img.shields.io/badge/Controller-RP2040_Pico-c51a4a)](https://www.raspberrypi.com/products/raspberry-pi-pico/)
+[![Power](https://img.shields.io/badge/Power-12V_LFP-yellow)](#system-overview)
+[![Status](https://img.shields.io/badge/Status-Rev_A_Pre--Fab-orange)](#motor-driver-board-rev-a)
 
 **Custom KiCad PCB designs and mechatronics architecture for [Northwestern University Robotics Club's (NURC) CompAuton division](https://sites.google.com/u.northwestern.edu/nurc/competitions#h.mz9gmaqq0xr8), building an autonomous two-wheel-drive rover for the 2027 National Robotics Challenge (NRC) Autonomous Vehicle Challenge (AVC).**
 
@@ -21,15 +21,14 @@
 
 - [About](#about)
 - [System Overview](#system-overview)
-- [Board 1: Main Controller PCB (Work in Progress)](#board-1-main-controller-pcb-work-in-progress)
-- [Board 2: MP6619GQ Motor Driver Daughterboard (Rev A)](#board-2-mp6619gq-motor-driver-daughterboard-rev-a)
+- [Main Controller Board (Work in Progress)](#main-controller-board-work-in-progress)
+- [Motor Driver Board (Rev A)](#motor-driver-board-rev-a)
   - [Specifications](#specifications)
   - [Interfaces and Pinout](#interfaces-and-pinout)
   - [Schematic and Circuit Breakdown](#schematic-and-circuit-breakdown)
   - [PCB Layout](#pcb-layout)
   - [Bring-Up Plan](#bring-up-plan)
 - [Credits](#credits)
-- [References](#references)
 
 ---
 
@@ -39,8 +38,8 @@ Building an autonomous robot requires dividing work cleanly between high-level d
 
 Instead of relying on fragile breadboard wiring, our mechatronics subteam designed two custom 2-layer printed circuit boards (PCBs) in KiCad:
 
-1. **Main Controller PCB (Board 1):** Houses the microcontroller, power conversion, sensor connectors, and signal-level translation.
-2. **Motor Driver Daughterboard (Board 2):** A compact power board (two per robot, one for each wheel) that safely switches high current from the battery to each drive motor.
+1. **Main Controller Board:** Houses the microcontroller, power conversion, sensor connectors, and signal-level translation.
+2. **Motor Driver Board:** A compact power board (two per robot, one for each wheel) that safely switches high current from the battery to each drive motor.
 
 To learn more about the club and the CompAuton team, visit the [NURC Competitions page](https://sites.google.com/u.northwestern.edu/nurc/competitions#h.mz9gmaqq0xr8).
 
@@ -56,16 +55,16 @@ The table below summarizes how power, sensing, and control signals move across t
 | **Low-Level Controller** | Raspberry Pi Pico (`RP2040`) | Real-time motor PWM control, wheel encoder counting, and sensor polling |
 | **Power Distribution** | `12 V, 3 Ah` LFP Battery + `MPM3610` `5 V / 1.2 A` Buck Converter | Supplies `12 V` directly to the motor drivers and converts `12 V` down to `5 V` for the Pico (`VSYS`) and motor encoders |
 | **Drivetrain** | 2 × Pololu 100:1 Metal Gearmotor `37Dx57L` (`12 V`) | Independent left and right wheel drive with `5 V` quadrature encoders converted to `3.3 V` logic through an `SN74LVC125A` buffer |
-| **Motor Drivers** | 2 × Custom `MP6619GQ` Daughterboards | Dedicated H-bridge motor power stage and current-limit protection for each wheel |
+| **Motor Drivers** | 2 × Custom `MP6619GQ` Motor Driver Boards | Dedicated H-bridge motor power stage and current-limit protection for each wheel |
 | **Sensors** | 1 × Adafruit `BNO055` 9-DOF IMU + 2 × `VL53L0X` Time-of-Flight Sensors | Orientation sensing (`I2C0`) and left/right obstacle distance measurement (`I2C0` and `I2C1`) |
 
 ---
 
-## Board 1: Main Controller PCB (Work in Progress)
+## Main Controller Board (Work in Progress)
 
 > **Status:** Schematic and layout verification in progress. 3D renders, schematic views, and copper layout images will be added to this section once final exports are ready.
 
-The Main Controller PCB is a 2-layer carrier board for the **Raspberry Pi Pico (`RP2040`)**. To simplify debugging and hardware changes after fabrication, the board routes each Pico pin to both an inner mounting header and a parallel outer breakout row, allowing probe access or spare wire connections without modifying traces.
+The Main Controller Board is a 2-layer carrier board for the **Raspberry Pi Pico (`RP2040`)**. To simplify debugging and hardware changes after fabrication, the board routes each Pico pin to both an inner mounting header and a parallel outer breakout row, allowing probe access or spare wire connections without modifying traces.
 
 ### Key Subsystems and Interfaces
 
@@ -74,7 +73,7 @@ The Main Controller PCB is a 2-layer carrier board for the **Raspberry Pi Pico (
   - `I2C0` (`GP4` `SDA0`, `GP5` `SCL0`): Shared by the `BNO055` orientation sensor (with reset on `GP2`) and the left `VL53L0X` distance sensor (with shutdown control `XSHUT` on `GP3`).
   - `I2C1` (`GP26` `SDA1`, `GP27` `SCL1`): Dedicated to the right `VL53L0X` distance sensor (with `XSHUT` on `GP28`).
 - **5 V to 3.3 V Encoder Level Shifting (`SN74LVC125A`):** The Pololu motor encoders output `5 V` signals, which exceed the `3.3 V` maximum rating of the Pico's GPIO pins. A quadruple bus buffer powered at `3.3 V` safely translates both motors' quadrature channels (`ENC A` and `ENC B`) into `GP6–GP9`.
-- **Dual Motor Driver Headers:** Routes `EN`, `IN1`, `IN2`, `3V3`, and `GND` separately to the left (`GP10–GP12`) and right (`GP19–GP21`) `MP6619GQ` motor driver boards.
+- **Dual Motor Driver Headers:** Routes `EN`, `IN1`, `IN2`, `3V3`, and `GND` separately to the left (`GP10–GP12`) and right (`GP19–GP21`) Motor Driver Boards.
 - **Onboard 5 V Regulation (`MPM3610`):** Steps the `12 V` LFP battery down to `5 V` (up to `1.2 A`) to power Pico `VSYS` and both motor encoders.
 
 <!--
@@ -111,14 +110,14 @@ When ready, add your exports to images/ and remove the comment wrappers:
 
 ---
 
-## Board 2: MP6619GQ Motor Driver Daughterboard (Rev A)
+## Motor Driver Board (Rev A)
 
 A microcontroller pin can only source a few milliamps at `3.3 V`, whereas a drive motor can draw several amps at `12 V`. An **H-bridge motor driver** solves this by using internal power transistors to switch battery power across the motor in either direction based on low-power logic signals.
 
-This daughterboard is built around the **Monolithic Power Systems (MPS) `MP6619GQ`** (`5.4–28 V`, up to `5 A` peak, `65 mΩ` per MOSFET). The rover uses two identical boards to drive the left and right wheels independently.
+This Motor Driver Board is built around the **Monolithic Power Systems (MPS) `MP6619GQ`** (`5.4–28 V`, up to `5 A` peak, `65 mΩ` per MOSFET). The rover uses two identical boards to drive the left and right wheels independently.
 
 <p align="center">
-  <img src="images/MP6619GQ_Board_3D_View.png" alt="MP6619GQ Motor Driver Rev A 3D Render" width="600" />
+  <img src="images/MP6619GQ_Board_3D_View.png" alt="MP6619GQ Motor Driver Board Rev A 3D Render" width="600" />
 </p>
 
 ### Specifications
@@ -154,17 +153,11 @@ This daughterboard is built around the **Monolithic Power Systems (MPS) `MP6619G
 
 ### Schematic and Circuit Breakdown
 
-Before looking at the full PCB schematic, the reference diagram below from the MP6619 datasheet shows the core structure of the IC: power enters on `VIN`, logic inputs (`EN`, `IN1`, `IN2`) control the internal H-bridge driving `OUT1`/`OUT2`, a sense resistor on `LSS`/`IFB` measures motor current, and an optional resistor on `ISET` adjusts the current limit.
+Our Rev A schematic expands the MP6619 typical application circuit—adapting the MPS `EV6619-Q-00A` evaluation board by removing the manual DIP switch array, adding `3.3 V`-safe fault signaling for the Pico, and integrating `XT30` and screw-terminal connectors.
 
-<p align="center">
-  <img src="images/MP6619GQ_Board_Tyipical_Application.png" alt="MP6619 Typical Application Circuit from MPS Datasheet" width="520" />
-</p>
-
-Our Rev A schematic expands this baseline—adapting the MPS `EV6619-Q-00A` evaluation board by removing the manual DIP switch array, adding `3.3 V`-safe fault signaling for the Pico, and integrating `XT30` and screw-terminal connectors:
-
-<p align="center">
-  <img src="images/MP6619GQ_Board_Schematic.svg" alt="MP6619GQ Motor Driver Rev A Schematic" width="760" />
-</p>
+| Rev A Schematic | MP6619 Typical Application (Reference) |
+| :---: | :---: |
+| <img src="images/MP6619GQ_Board_Schematic.svg" alt="MP6619GQ Motor Driver Board Rev A Schematic" width="440" /> | <img src="images/MP6619GQ_Board_Tyipical_Application.png" alt="MP6619 Typical Application Circuit from MPS Datasheet" width="360" /> |
 
 - **VIN Filter Bank (`C1–C4`, `C8`, `C9`):** Bulk and high-frequency filtering across the `12 V` rail using two `100 µF / 35 V` electrolytic capacitors (`C1`, `C3` — e.g., Panasonic `EEU-FR1V101`), two `4.7 µF` ceramic capacitors (`C2`, `C4`), and two `100 nF` ceramic capacitors (`C8`, `C9`) positioned next to the `VIN` pins to suppress supply ripple and motor switching noise.
 - **Internal `VCC` Regulator Bypass (`C6`):** The `MP6619GQ` generates its own internal `5 V` supply on `VCC`, stabilized with a local `1 µF` ceramic capacitor (`C6`). The external `3V3` pin on `J3` is kept isolated from `VCC` and powers only the `nFAULT` pull-up and indicator LED so the Pico remains within `3.3 V` logic limits.
@@ -194,23 +187,13 @@ $$V_{\text{ITRIP}} = \frac{0.2 \times 40}{R_{\text{ISET}}\ (\text{k}\Omega)}, \q
 - Fabricate and assemble `Rev A` boards.
 - Verify idle current draw, internal `5 V` `VCC` regulation, and `EN`/`IN1`/`IN2` output switching on a current-limited `12 V` bench power supply.
 - Measure `nFAULT` trip currents with `JP1` open and across the `RV1` range with `JP1` bridged to confirm they match the calculated limits.
-- Perform sustained-load thermal testing before integrating two driver boards with the Main Controller PCB.
+- Perform sustained-load thermal testing before integrating two Motor Driver Boards with the Main Controller Board.
 
 ---
 
 ## Credits
 
-Both boards were collaborative efforts within the **NURC CompAuton** mechatronics subteam:
+Both boards were collaborative efforts within the **NURC CompAuton Mechatronics** subteam:
 
-- **Board 1 — Main Controller PCB:** Co-designed with **Max Ventura**. I owned the second half of development, leading schematic and layout cleanup, electrical verification, and preparation for fabrication.
-- **Board 2 — MP6619GQ Motor Driver Daughterboard:** Co-designed with **William Ly**. I owned the second half of development, leading schematic and layout cleanup, current-limit and electrical verification, and signoff for fabrication.
-
----
-
-## References
-
-- [Northwestern University Robotics Club (NURC) — CompAuton](https://sites.google.com/u.northwestern.edu/nurc/competitions#h.mz9gmaqq0xr8)
-- Monolithic Power Systems (MPS), *MP6619 — 5.4V to 28V, 5A, H-Bridge Motor Driver Datasheet (Rev. 1.0)*
-- Monolithic Power Systems (MPS), *EV6619-Q-00A — H-Bridge Motor Driver Evaluation Board Datasheet (Rev. 1.1)*
-- Pololu, *100:1 Metal Gearmotor 37Dx57L mm 12V with 64 CPR Encoder*
-- Pololu, *VL53L0X Arduino Library* (`#include <VL53L0X.h>`)
+- **Main Controller Board:** Co-designed with [Max Ventura](https://github.com/dustymax). I owned the second half of development, leading schematic and layout cleanup, electrical verification, and preparation for fabrication.
+- **Motor Driver Board:** Co-designed with [William Ly](https://github.com/williamly123424). I owned the second half of development, leading schematic and layout cleanup, current-limit and electrical verification, and signoff for fabrication.
