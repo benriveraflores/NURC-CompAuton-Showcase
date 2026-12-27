@@ -7,9 +7,12 @@
 # NURC CompAuton - AVC Mechatronics Showcase
 
 [![EDA](https://img.shields.io/badge/EDA-KiCad_10-blue)](https://www.kicad.org/)
+
+<!--
 [![Controller](https://img.shields.io/badge/Controller-RP2040_Pico-c51a4a)](https://www.raspberrypi.com/products/raspberry-pi-pico/)
 [![Power](https://img.shields.io/badge/Power-12V_LFP-yellow)](#system-overview)
 [![Status](https://img.shields.io/badge/Status-Rev_A_Pre--Fab-orange)](#motor-driver-board-rev-a)
+-->
 
 **Custom KiCad PCB designs and mechatronics architecture for [Northwestern University Robotics Club's (NURC) CompAuton division](https://sites.google.com/u.northwestern.edu/nurc/competitions#h.mz9gmaqq0xr8), building an autonomous two-wheel-drive rover for the 2027 National Robotics Challenge (NRC) Autonomous Vehicle Challenge (AVC).**
 
