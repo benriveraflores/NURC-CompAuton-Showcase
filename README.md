@@ -1,7 +1,7 @@
 <div align="center">
 
 <p align="center">
-  <img src="images/nurc_logo.png" alt="NURC Logo" width="600" />
+  <img src="images/nurc_logo.png" alt="NURC Logo" width="150" />
 </p>
 
 # NURC CompAuton - AVC Mechatronics Showcase
