@@ -1,6 +1,8 @@
 <div align="center">
 
-<img src="https://sites.google.com/u/0/sitesv-images-rt/APXyLQcNKNNIHoir1WDlT9agDiaGjfk-W09BUMDB-qluZGpGMQnJuhDEkueboIM9YxBZQD3tOHjbE2mXj6N4znqEsQWpyVjSIopETsDj2cX4L5YVOhGy_3guhodg63VW9R5VAruaO4_1UItJ_el53Mh4d9I1jrV5v2TysMMZoasE8hCKqi4AApiH6ErZWRtWEyE=w16383" alt="NURC Logo" width="140" />
+<p align="center">
+  <img src="images/nurc_logo.png" alt="NURC Logo" width="600" />
+</p>
 
 # NURC CompAuton - AVC Mechatronics Showcase
 
